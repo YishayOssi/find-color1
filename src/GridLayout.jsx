@@ -1,22 +1,34 @@
-import React from 'react'
+import React, { useRef, useState } from "react";
+import Cell from "./comps/Cell";
 
 export default function GridLayout() {
-  const board = []
-  let count = 0
-  for(let i = 1; i < 101; i++){
-    board.push(i)
+  const randomRef = useRef(Math.floor(Math.random() * 100) + 1);
+  console.log(randomRef.current);
+
+  const [count, setCount] = useState(0);
+  const [isGameOver, setIsGameOver] = useState(false);
+
+  const board = [];
+  for (let i = 1; i < 101; i++) {
+    board.push(i);
   }
 
-return (
+  return (
     <>
       <h2>Find the Secret Color!</h2>
-      <div className='board'>
+      <div className="board">
         {board.map((i) => (
-          <div key={i} className='cell'></div>
+          <Cell
+            key={i}
+            id={i === randomRef.current ? "secret" : `${i}`}
+            setCount={setCount}
+            isGameOver={isGameOver}
+            setIsGameOver={setIsGameOver}
+            randomRef={randomRef}
+          />
         ))}
       </div>
       <h3>Clicks: {count}</h3>
     </>
   );
 }
-

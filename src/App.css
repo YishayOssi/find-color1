@@ -2,8 +2,8 @@ body{
   background-color: #294b88;
   display: flex;
   justify-content: center;
-  height: 100%;
-  /* align-self: center; */
+  height: 100vh;
+  margin: 0;
 }
 
 h2{
@@ -19,6 +19,7 @@ h3{
 .board{
   display: grid;
   grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(10, 1fr);
   gap: 3px;
 }
 
@@ -36,4 +37,10 @@ h3{
   cursor: pointer;
 }
 
+.secretCell{
+  background: palevioletred;
+}
 
+.changeCell{
+  background-color: rgb(201, 194, 65);
+}
