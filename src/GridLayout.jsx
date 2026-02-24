@@ -3,19 +3,18 @@ import Cell from "./comps/Cell";
 
 export default function GridLayout() {
   const randomRef = useRef(Math.floor(Math.random() * 100) + 1);
-  console.log(randomRef.current);
-
+  
+  
   const [count, setCount] = useState(0);
   const [isGameOver, setIsGameOver] = useState(false);
-
   const board = [];
   for (let i = 1; i < 101; i++) {
-    board.push(i);
-  }
+    board.push(i);}
+  
 
   return (
     <>
-      <h2>Find the Secret Color!</h2>
+      {!isGameOver ? <h2 className="title">Find the Secret Color!</h2> : <h2 className="title">Game Over...!</h2>}
       <div className="board">
         {board.map((i) => (
           <Cell
